@@ -18,7 +18,7 @@ docker tag jekakm/mysql-server-staginator mysql-server
 
 * RVM
 
-<pre>
+```bash
 aptitude install sudo
 adduser staginator
 usermod -a -G docker staginator
@@ -27,32 +27,32 @@ gpg --keyserver hkp://keys.gnupg.net --recv-keys 409B6B1796C275462A1703113804BB8
 source /home/staginator/.rvm/scripts/rvm
 echo 'source /home/staginator/.rvm/scripts/rvm' > ~/.bashrv
 rvm install ruby-2.2.0
-</pre>
+```
 
-<pre>
+```bash
 aptitude install nginx-extras phpmyadmin redis-server supervisor
 
 apt-key adv --keyserver hkp://keyserver.ubuntu.com --recv EA312927
 echo "deb http://repo.mongodb.org/apt/debian wheezy/mongodb-org/3.2 main" | tee /etc/apt/sources.list.d/mongodb-org-3.2.list
 aptitude update
 aptitude install mongodb-org
-</pre>
+```
 
-<pre>
-git clone ....
+```bash
+git clone https://github.com/stfalcon-studio/staginator.git
 gem install bundle
 bundle install
-</pre>
+```
 
 add to sudo:
-<pre>
+```bash
 staginator ALL=NOPASSWD:/usr/local/bin/create_new_container.sh
 staginator ALL=NOPASSWD:/sbin/iptables
 staginator ALL=NOPASSWD:/etc/init.d/nginx
 staginator ALL=NOPASSWD:/usr/local/bin/remove_container.sh
-</pre>
+```
 
-<pre>
+```bash
 cp /home/staginator/staginator/config_examples/create_new_container.sh /usr/local/bin/
 chmod a+x /usr/local/bin/create_new_container.sh
 cp /home/staginator/rebuild_staging/config_examples/remove_container.sh /usr/local/bin/
@@ -64,10 +64,10 @@ chgrp staginator /etc/nginx/conf.d/
 
 chmod 775 /etc/phpmyadmin/conf.d/
 chgrp docker /etc/phpmyadmin/conf.d/
-</pre>
+```
 
 nginx conf:
-<pre>
+```nginx
 server {
         listen 80;
         server_name staginator.coolcompany.com;
@@ -102,11 +102,11 @@ server {
                 add_header  Cache-Control private;
         }
 }
-</pre>
+```
 
 phpmyadmin config.inc.php
 
-<pre>
+```php
 <?php
 /**
  * Debian local configuration file
@@ -268,9 +268,9 @@ foreach (glob('/etc/phpmyadmin/conf.d/*.php') as $filename)
 
 
 
-</pre>
+```
 
-<pre>
+```nginx
 server {
         listen ip_addr:6789;
         server_name ip_addr;
@@ -292,12 +292,12 @@ server {
                 fastcgi_param       SCRIPT_FILENAME /usr/share/phpmyadmin$fastcgi_script_name;
         }
 }
-</pre>
+```
 
 
 Edit config.yml in staginator project root:
 
-<pre>
+```yaml
 app_hostname: 'staginator.yourdomain.com'
 session_secret: 'change_this'
 terminal_secret: 'change_this'
@@ -320,10 +320,10 @@ container_maxcpu: 1
 container_maxmem: '1000m'
 api_limit_ttl: 86400
 api_request_limit: 20
-</pre>
+```
 
 supervisor conf:
-<pre>
+```bash
 [program:staginator]
 command=/home/staginator/.rvm/wrappers/ruby-2.2.0/ruby init.rb -p 4567 -o 127.0.0.1 -e PRODUCTION
 directory=/home/staginator/staginator
@@ -336,11 +336,11 @@ autostart=true
 autorestart=true
 startsecs=5
 numprocs=1
-</pre>
+```
 
-<pre>
+```bash
 supervisorctl update
 
 supervisorctl status
 staginator:0                     RUNNING    pid 4373, uptime 0:00:06
-</pre>
+```
