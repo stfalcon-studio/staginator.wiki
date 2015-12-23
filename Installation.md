@@ -1,7 +1,7 @@
 
 * Install docker
 
-<pre>
+```bash
 apt-key adv --keyserver hkp://p80.pool.sks-keyservers.net:80 --recv-keys 58118E89F3A912897C070ADBF76221572C52609D
 echo 'deb https://apt.dockerproject.org/repo debian-jessie main' > /etc/apt/sources.list.d/docker.list
 aptitude update
@@ -14,7 +14,7 @@ docker tag jekakm/puppet-web-base-debian8 puppet-web-base-debian8
 
 docker pull jekakm/mysql-server-staginator
 docker tag jekakm/mysql-server-staginator mysql-server
-</pre>
+```
 
 * RVM
 
