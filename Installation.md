@@ -296,6 +296,7 @@ server {
 
 
 Edit config.yml in staginator project root:
+
 <pre>
 app_hostname: 'staginator.yourdomain.com'
 session_secret: 'change_this'
